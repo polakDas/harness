@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>হারনেস সহজ পাঠ</title>
+<meta name="claude:search" content="A Bangla lesson that explains what an AI agent harness is and how to build one. A green CNG auto-rickshaw drawing maps engine, handle, wheels, brake and meter to model, instructions, tools, permission and limits. The reader listens to Bangla narration with captions, steps through a working agent loop, copies a small Python harness and takes a short quiz. Also: agent loop tutorial, AI harness explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d16);--ink:light-dark(#10231b,#eef6f0);--sun:light-dark(#ffd23f,#123f2d);--g:#08794a;--soft:light-dark(#e4f3ea,#143326);--red:#d92b2b;--redt:light-dark(#b81f1f,#ff9a8f);--line:light-dark(#10231b33,#eef6f033);--road:light-dark(#38423d,#050d0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 130px}
+body{margin:0;padding-bottom:110px;background:var(--bg);color:var(--ink);font:17px/1.65 "Hind Siliguri","Noto Sans Bengali",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+p{margin:.6em 0;max-width:64ch}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.sun{background:var(--sun)}.soft{background:var(--soft)}
+.hero{padding-bottom:0}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center}
+.hero{overflow:hidden}.hero svg{overflow:visible;display:block;width:100%;height:auto}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:8px}
+button{font:600 16px/1.3 "Hind Siliguri","Noto Sans Bengali",sans-serif;min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--g);border-color:var(--g);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.part{cursor:pointer}.part text{font:700 27px "Baloo Da 2","Noto Sans Bengali",sans-serif;text-anchor:middle;fill:#fff}
+.part.on .hot{stroke:var(--red);stroke-width:7}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;margin:20px 0 0}
+dl div{border-top:2px solid var(--line);padding:14px 10px}dl div.on{background:var(--sun);border-color:var(--red)}
+dt{font:700 22px/1.3 "Baloo Da 2","Noto Sans Bengali",sans-serif}dt span{font:400 16px "Hind Siliguri","Noto Sans Bengali",sans-serif}dd{margin:2px 0 0}
+.sim{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;margin-top:24px}
+.nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nodes b{display:grid;place-items:center;text-align:center;min-height:84px;border:2px solid var(--line);border-radius:12px;font-size:clamp(14px,2vw,19px)}
+.nodes b.from{border-color:var(--g)}.nodes b.to{background:var(--g);border-color:var(--g);color:#fff}
+#say{min-height:190px;margin:18px 0}#say h3{color:var(--redt)}#say q{display:block;quotes:none;background:var(--soft);padding:10px 14px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+#mem{list-style:none;padding:0;margin:10px 0 0}#mem li{padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--soft);font-size:15px;overflow-wrap:anywhere}#mem li:last-child{background:var(--sun)}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 36px;padding:26px 0;border-top:2px solid var(--line)}
+pre{margin:0;padding:16px;border-radius:10px;background:#0d2019;color:#e6f5ec;font:14px/1.6 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;overflow-x:auto;tab-size:4}
+pre i{color:#ffd86b;font-style:normal}
+code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:.92em}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;padding:10px 0}
+.run{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;margin-top:20px}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:20px}
+.quiz .btns{flex-direction:column}.quiz button{text-align:start}.quiz button.ok{background:var(--g);border-color:var(--g);color:#fff}.quiz button.no{border-color:var(--red);text-decoration:line-through}
+#bar{position:fixed;inset:auto 0 0;background:#0d2019;color:#fff;padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;z-index:5}
+#bar button{border-color:#fff;color:#fff;flex:none}#cap{flex:1;line-height:1.4}
+#wheel1,#wheel2{transform-box:fill-box;transform-origin:center}
+.go #wheel1,.go #wheel2{animation:r 1.6s linear infinite}.go #chain{animation:d 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}@keyframes d{to{stroke-dashoffset:-40}}
+@media(prefers-reduced-motion:reduce){.go *{animation:none!important}}
+@media(min-width:761px){#left{display:none}}
+@media(max-width:760px){.hero .in,.sim,.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#bar{gap:8px}#cap{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}}
+</style></head><body>
+
+<header class="band sun hero"><div class="in">
+<div><h1>হারনেস হলো ইঞ্জিনের চারপাশের পুরো গাড়ি</h1>
+<p>AI মডেল একটা ইঞ্জিন: ভাবতে পারে, কিন্তু একা আপনার ফাইল খুলতে বা কাজ করতে পারে না। যে প্রোগ্রাম তাকে চাকা, হ্যান্ডেল আর ব্রেক দেয়, সেটাই <b>হারনেস (harness)</b>।</p>
+<div class="btns"><button class="main" id="all">পুরো পাঠ শুনুন</button><button data-play="0">শুধু এই অংশ</button></div>
+<p>ছবির যেকোনো অংশে চাপ দিন।</p></div>
+<svg id="cng" viewBox="0 0 640 400" role="group" aria-label="একটা সবুজ সিএনজি, যার প্রতিটি অংশ হারনেসের একটা অংশ বোঝায়">
+<rect id="left" x="-900" y="322" width="950" height="90" fill="var(--road)"/><rect x="0" y="322" width="2500" height="90" rx="10" fill="var(--road)"/>
+<ellipse cx="320" cy="350" rx="260" ry="9" fill="#0004"/>
+<path d="M84 296V122Q84 86 124 82H398Q430 82 447 106L516 212Q550 224 555 262L557 296Z" fill="#08794a"/>
+<path d="M84 262H555L557 296H84Z" fill="#055c37"/>
+<path d="M116 82H398Q430 82 447 106L450 111H88Q94 86 116 82Z" fill="#0b9a5f"/>
+<path d="M262 124H436L478 212Q462 226 458 286H262Z" fill="#fff3cf"/>
+<path d="M448 124L500 210H487L440 124Z" fill="#bfe6f2"/>
+<path d="M272 222H352Q362 222 362 234V252H272Z" fill="#7a3b1d"/><path d="M272 150H290V224H272Z" fill="#8d4824"/>
+<path d="M458 286Q462 228 516 214Q550 226 555 262L557 290Z" fill="#0b9a5f"/><circle cx="541" cy="250" r="12" fill="#fff3a8" stroke="#055c37" stroke-width="4"/>
+<path d="M452 306Q462 262 506 264Q548 268 556 306H540Q532 284 504 284Q476 284 468 306Z" fill="#055c37"/>
+<g class="part" data-p="mem"><rect class="hot" x="112" y="30" width="136" height="50" rx="7" fill="#b5521c" stroke="#7a3412" stroke-width="4"/><path d="M128 80v6M232 80v6" stroke="#222" stroke-width="6"/><text x="180" y="65">স্মৃতি</text></g>
+<g class="part" data-p="model"><rect class="hot" x="100" y="136" width="146" height="112" rx="10" fill="#26332d" stroke="#0b9a5f" stroke-width="4"/><path d="M118 158H228M118 170H228M118 182H228" stroke="#8fa39a" stroke-width="6" stroke-linecap="round"/><rect x="112" y="194" width="122" height="44" rx="8" fill="#d92b2b"/><text x="173" y="225">মডেল</text></g>
+<g class="part" data-p="tool"><g id="wheel2"><circle class="hot" cx="504" cy="312" r="37" fill="#161a18" stroke="#444c48" stroke-width="5"/><circle cx="504" cy="312" r="17" fill="#cfd8d3"/><path d="M504 296v32M488 312h32" stroke="#555" stroke-width="4"/></g><text x="504" y="386">টুল</text></g>
+<g class="part" data-p="loop"><g id="wheel1"><circle class="hot" cx="180" cy="308" r="41" fill="#161a18" stroke="#444c48" stroke-width="5"/><circle cx="180" cy="308" r="18" fill="#cfd8d3"/><path d="M180 290v36M162 308h36" stroke="#555" stroke-width="4"/></g><path id="chain" d="M168 308L222 250Q240 240 246 256Q246 266 238 272L192 318" fill="none" stroke="#ffd23f" stroke-width="7" stroke-dasharray="12 8"/><text x="180" y="386">লুপ</text></g>
+<g class="part" data-p="ask"><path d="M400 284L422 262" stroke="#333" stroke-width="7"/><rect class="hot" x="408" y="246" width="34" height="15" rx="5" fill="#d92b2b" stroke="#7d1414" stroke-width="3" transform="rotate(42 425 254)"/><path d="M394 290L350 356" stroke="#fff" stroke-width="3"/><text x="342" y="386">অনুমতি</text></g>
+<g class="part" data-p="sys"><path d="M474 272L436 200" stroke="#333" stroke-width="8"/><path class="hot" d="M412 212L452 190" stroke="#161a18" stroke-width="13" stroke-linecap="round"/><path d="M456 188L532 140" stroke="var(--ink)" stroke-width="3"/><text x="574" y="132" style="fill:var(--ink)">নির্দেশ</text></g>
+<g class="part" data-p="max"><rect class="hot" x="312" y="128" width="94" height="44" rx="7" fill="#161a18" stroke="#666" stroke-width="4"/><text x="359" y="160" style="fill:#ff8a7a">সীমা</text></g>
+</svg></div></header>
+
+<section class="band"><div class="in"><div class="head"><h2>সাতটা অংশ, সাতটা কাজ</h2><button data-play="1">শুনুন</button></div>
+<dl id="parts">
+<div data-p="model"><dt>মডেল <span>(ইঞ্জিন)</span></dt><dd>ভাবে আর সিদ্ধান্ত নেয়। এটা হারনেসের অংশ নয়, হারনেস একে চালায়।</dd></div>
+<div data-p="sys"><dt>নির্দেশ <span>(হ্যান্ডেল, system prompt)</span></dt><dd>মডেল কে, কী করবে, কী করবে না।</dd></div>
+<div data-p="tool"><dt>টুল <span>(চাকা, tools)</span></dt><dd>ফাইল পড়া, লেখা, ওয়েব খোঁজা। আসল দুনিয়ায় কাজ হয় এখানেই।</dd></div>
+<div data-p="loop"><dt>লুপ <span>(চেইন, agent loop)</span></dt><dd>মডেলকে ডাকে, টুল চালায়, ফল ফেরত দেয়, আবার ডাকে।</dd></div>
+<div data-p="ask"><dt>অনুমতি <span>(ব্রেক, permission)</span></dt><dd>ঝুঁকির কাজের আগে আপনাকে জিজ্ঞেস করে।</dd></div>
+<div data-p="mem"><dt>স্মৃতি <span>(ছাদের বাক্স, messages)</span></dt><dd>মডেল নিজে আগের ডাক মনে রাখে না। তাই প্রতিবার পুরো কথাবার্তা আবার পাঠানো হয়।</dd></div>
+<div data-p="max"><dt>সীমা <span>(মিটার, max turns)</span></dt><dd>কত ধাপ পর্যন্ত চলবে। না থাকলে লুপ আর খরচ থামতে নাও পারে।</dd></div>
+</dl></div></section>
+
+<section class="band sun"><div class="in"><div class="head"><h2>চালিয়ে দেখুন: এক এক ধাপে লুপ</h2><button data-play="2">শুনুন</button></div></div></section>
+<section class="band" style="padding-top:8px"><div class="in"><div class="sim"><div>
+<div class="nodes" id="nodes"><b>আপনি</b><b>হারনেস</b><b>মডেল</b><b>টুল</b></div>
+<div id="say" aria-live="polite"></div>
+<div class="btns" id="ctl"></div></div>
+<div><h3>স্মৃতিতে এখন যা আছে</h3><ol id="mem"></ol></div></div></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>নিজে বানান, পাঁচ ধাপে</h2><button data-play="3">শুনুন</button></div>
+<p>পাঁচটা টুকরো মিলেই একটা পুরো Python ফাইল। আলাদা করে কপি করতে হবে না, নিচের বোতামে পুরোটা পাবেন।</p>
+<div class="step"><div><h3>১. টুল লিখুন</h3><p>সাধারণ ফাংশন। <code>safe()</code> দেখে মডেল যেন <code>workspace</code> ফোল্ডারের বাইরে না যায়।</p></div><pre>WORK = Path("workspace").resolve()          <i># মডেল শুধু এই ফোল্ডারে কাজ করবে</i>
+
+def safe(path):
+    full = (WORK / path).resolve()
+    if not full.is_relative_to(WORK):       <i># ../../ দিয়ে বাইরে যাওয়া বন্ধ</i>
+        raise ValueError("এই ফোল্ডারের বাইরে যাওয়া নিষেধ")
+    return full
+
+def read_file(path):
+    return safe(path).read_text(encoding="utf-8")
+
+def write_file(path, content):
+    safe(path).write_text(content, encoding="utf-8")
+    return f"{path} লেখা হয়েছে"
+
+FUNCTIONS = {"read_file": read_file, "write_file": write_file}</pre></div>
+<div class="step"><div><h3>২. মডেলকে টুল চেনান</h3><p>মডেল আপনার কোড দেখে না, শুধু নাম আর বর্ণনা দেখে। তাই বর্ণনা পরিষ্কার লিখুন।</p></div><pre>SYSTEM = "তুমি একজন সহকারী। ফাইলের কাজ টুল দিয়ে করো। শেষে বাংলায় ছোট উত্তর দাও।"
+
+def tool(name, description, *fields):
+    return {"name": name, "description": description, "input_schema": {
+        "type": "object",
+        "properties": {f: {"type": "string"} for f in fields},
+        "required": list(fields)}}
+
+TOOLS = [
+    tool("read_file", "একটা ফাইল পড়ে তার লেখা ফেরত দেয়", "path"),
+    tool("write_file", "একটা ফাইলে লেখে; আগের লেখা মুছে যায়", "path", "content"),
+]</pre></div>
+<div class="step"><div><h3>৩. ব্রেক বসান</h3><p>লেখার আগে y/n জিজ্ঞেস করে। ভুল হলে প্রোগ্রাম থামে না, ভুলটা মডেলকে জানায়, যাতে সে অন্য পথ ধরে।</p></div><pre>def run_tool(call):
+    result = {"type": "tool_result", "tool_use_id": call.id}
+    try:
+        if call.name == "write_file":
+            answer = input(f"   {call.input['path']} লিখতে দেবেন? (y/n) ")
+            if answer.strip().lower() != "y":
+                raise PermissionError("ব্যবহারকারী অনুমতি দেননি")
+        return {**result, "content": FUNCTIONS[call.name](**call.input)}
+    except Exception as error:              <i># ভুল হলে থামবে না, মডেলকে জানাবে</i>
+        return {**result, "content": f"ভুল: {error}", "is_error": True}</pre></div>
+<div class="step"><div><h3>৪. ইঞ্জিন লাগান</h3><p><code>claude()</code> আসল মডেল ডাকে। <code>demo()</code> নকল মডেল: ইন্টারনেট, চাবি বা টাকা ছাড়াই লুপ দেখা যায়।</p></div><pre>def claude(messages):
+    import anthropic
+    return anthropic.Anthropic().beta.messages.create(
+        model="claude-opus-5-6", max_tokens=16000,
+        system=SYSTEM, tools=TOOLS, messages=messages,
+        output_config={"effort": "medium"},
+        <i># মডেল কোনো অনুরোধ ফিরিয়ে দিলে অন্য মডেল চেষ্টা করবে</i>
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+
+def demo(messages):
+    """নকল মডেল: উত্তর আগে থেকে লেখা, শুধু লুপটা দেখার জন্য।"""
+    def use(id, name, **data):
+        block = Obj(type="tool_use", id=id, name=name, input=data)
+        return Obj(stop_reason="tool_use", content=[block])
+    if len(messages) == 1:
+        return use("t1", "read_file", path="notes.txt")
+    if len(messages) == 3:
+        return use("t2", "write_file", path="summary.txt",
+                   content="শুক্রবার বিকেল ৫টায় মিটিং।\n")
+    denied = messages[-1]["content"][0].get("is_error")
+    text = "অনুমতি পাইনি, তাই ফাইল লিখিনি।" if denied else "সারাংশ summary.txt-এ রেখেছি।"
+    return Obj(stop_reason="end_turn", content=[Obj(type="text", text=text)])</pre></div>
+<div class="step"><div><h3>৫. লুপ ঘোরান</h3><p>এটাই হৃদয়। টুল চাইলে চালাও, ফল স্মৃতিতে রাখো, আবার ডাকো। টুল না চাইলে থামো।</p></div><pre>def harness(task, model, max_turns=10):
+    messages = [{"role": "user", "content": task}]       <i># স্মৃতি</i>
+    for turn in range(1, max_turns + 1):                 <i># মিটার</i>
+        reply = model(messages)
+        messages.append({"role": "assistant", "content": reply.content})
+        for block in reply.content:
+            if block.type == "text":
+                print("মডেল:", block.text)
+        if reply.stop_reason != "tool_use":              <i># আর টুল লাগবে না</i>
+            if reply.stop_reason != "end_turn":
+                print("থেমে গেছে, কারণ:", reply.stop_reason)
+            return messages
+        results = []
+        for call in reply.content:
+            if call.type == "tool_use":
+                print(f"{turn}. টুল: {call.name} {call.input}")
+                results.append(run_tool(call))
+        messages.append({"role": "user", "content": results})
+    print("থামলাম: সর্বোচ্চ ধাপ শেষ")
+    return messages</pre></div>
+<div class="run"><div><h3>এবার চালান</h3>
+<p>পুরো কোড কপি করে <code>mini_harness.py</code> নামে সেভ করুন। তারপর টার্মিনালে:</p>
+<pre>python3 mini_harness.py --demo</pre>
+<p>জিজ্ঞেস করলে একবার <code>y</code>, পরের বার <code>n</code> দিয়ে দেখুন উত্তর কীভাবে বদলায়।</p>
+<button class="main" id="copy">পুরো কোড কপি করুন</button></div>
+<div><h3>আসল মডেল দিয়ে</h3>
+<p>Claude Console অ্যাকাউন্ট লাগে, আর ব্যবহার অনুযায়ী খরচ হয়। <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart" style="color:inherit">ant CLI</a> দিয়ে লগইন করুন, অথবা <code>ANTHROPIC_API_KEY</code> সেট করুন।</p>
+<pre>python3 -m venv .venv
+.venv/bin/pip install anthropic
+ant auth login
+.venv/bin/python mini_harness.py</pre></div></div>
+<details><summary>পুরো কোড দেখুন</summary><pre id="full">"""মিনি হারনেস: একটা AI মডেলকে ফাইল পড়া ও লেখার ক্ষমতা দেয়।
+
+চাবি ছাড়া চালান:   python3 mini_harness.py --demo
+আসল মডেল দিয়ে:    python3 mini_harness.py "notes.txt পড়ে summary.txt বানাও"
+"""
+import sys
+from pathlib import Path
+from types import SimpleNamespace as Obj
+
+# === 1 টুল: মডেলের হাত ===
+WORK = Path("workspace").resolve()          # মডেল শুধু এই ফোল্ডারে কাজ করবে
+
+def safe(path):
+    full = (WORK / path).resolve()
+    if not full.is_relative_to(WORK):       # ../../ দিয়ে বাইরে যাওয়া বন্ধ
+        raise ValueError("এই ফোল্ডারের বাইরে যাওয়া নিষেধ")
+    return full
+
+def read_file(path):
+    return safe(path).read_text(encoding="utf-8")
+
+def write_file(path, content):
+    safe(path).write_text(content, encoding="utf-8")
+    return f"{path} লেখা হয়েছে"
+
+FUNCTIONS = {"read_file": read_file, "write_file": write_file}
+
+# === 2 নির্দেশ ও টুলের তালিকা: মডেল যা জানবে ===
+SYSTEM = "তুমি একজন সহকারী। ফাইলের কাজ টুল দিয়ে করো। শেষে বাংলায় ছোট উত্তর দাও।"
+
+def tool(name, description, *fields):
+    return {"name": name, "description": description, "input_schema": {
+        "type": "object",
+        "properties": {f: {"type": "string"} for f in fields},
+        "required": list(fields)}}
+
+TOOLS = [
+    tool("read_file", "একটা ফাইল পড়ে তার লেখা ফেরত দেয়", "path"),
+    tool("write_file", "একটা ফাইলে লেখে; আগের লেখা মুছে যায়", "path", "content"),
+]
+
+# === 3 ব্রেক: কাজ করার আগে অনুমতি ===
+def run_tool(call):
+    result = {"type": "tool_result", "tool_use_id": call.id}
+    try:
+        if call.name == "write_file":
+            answer = input(f"   {call.input['path']} লিখতে দেবেন? (y/n) ")
+            if answer.strip().lower() != "y":
+                raise PermissionError("ব্যবহারকারী অনুমতি দেননি")
+        return {**result, "content": FUNCTIONS[call.name](**call.input)}
+    except Exception as error:              # ভুল হলে থামবে না, মডেলকে জানাবে
+        return {**result, "content": f"ভুল: {error}", "is_error": True}
+
+# === 4 ইঞ্জিন: মডেলকে ডাকা ===
+def claude(messages):
+    import anthropic
+    return anthropic.Anthropic().beta.messages.create(
+        model="claude-opus-5-6", max_tokens=16000,
+        system=SYSTEM, tools=TOOLS, messages=messages,
+        output_config={"effort": "medium"},
+        # মডেল কোনো অনুরোধ ফিরিয়ে দিলে অন্য মডেল চেষ্টা করবে
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+
+def demo(messages):
+    """নকল মডেল: উত্তর আগে থেকে লেখা, শুধু লুপটা দেখার জন্য।"""
+    def use(id, name, **data):
+        block = Obj(type="tool_use", id=id, name=name, input=data)
+        return Obj(stop_reason="tool_use", content=[block])
+    if len(messages) == 1:
+        return use("t1", "read_file", path="notes.txt")
+    if len(messages) == 3:
+        return use("t2", "write_file", path="summary.txt",
+                   content="শুক্রবার বিকেল ৫টায় মিটিং।\n")
+    denied = messages[-1]["content"][0].get("is_error")
+    text = "অনুমতি পাইনি, তাই ফাইল লিখিনি।" if denied else "সারাংশ summary.txt-এ রেখেছি।"
+    return Obj(stop_reason="end_turn", content=[Obj(type="text", text=text)])
+
+# === 5 লুপ: হারনেসের হৃদয় ===
+def harness(task, model, max_turns=10):
+    messages = [{"role": "user", "content": task}]       # স্মৃতি
+    for turn in range(1, max_turns + 1):                 # মিটার
+        reply = model(messages)
+        messages.append({"role": "assistant", "content": reply.content})
+        for block in reply.content:
+            if block.type == "text":
+                print("মডেল:", block.text)
+        if reply.stop_reason != "tool_use":              # আর টুল লাগবে না
+            if reply.stop_reason != "end_turn":
+                print("থেমে গেছে, কারণ:", reply.stop_reason)
+            return messages
+        results = []
+        for call in reply.content:
+            if call.type == "tool_use":
+                print(f"{turn}. টুল: {call.name} {call.input}")
+                results.append(run_tool(call))
+        messages.append({"role": "user", "content": results})
+    print("থামলাম: সর্বোচ্চ ধাপ শেষ")
+    return messages
+
+# === চালু ===
+if __name__ == "__main__":
+    WORK.mkdir(exist_ok=True)
+    notes = WORK / "notes.txt"
+    if not notes.exists():
+        notes.write_text("মিটিং শুক্রবার বিকেল ৫টায়। রিমা চা আনবে।\n", encoding="utf-8")
+    words = [a for a in sys.argv[1:] if a != "--demo"]
+    task = " ".join(words) or "notes.txt পড়ে summary.txt বানাও"
+    print("কাজ:", task)
+    harness(task, demo if "--demo" in sys.argv else claude)
+</pre></details>
+<details><summary>অনুশীলন: "ফোল্ডারে কী কী ফাইল আছে" টুল যোগ করুন (উত্তর ভেতরে)</summary>
+<p>এই কোড ২ নম্বর ধাপের শেষে বসান। লুপে কিছুই বদলাতে হবে না।</p>
+<pre>def list_files():
+    return "\n".join(p.name for p in WORK.iterdir())
+
+FUNCTIONS["list_files"] = list_files
+TOOLS.append(tool("list_files", "ফোল্ডারে কী কী ফাইল আছে দেখায়"))</pre></details>
+</div></section>
+
+<section class="band"><div class="in"><div class="head"><h2>সব সময় নিজে লিখতে হয় না</h2><button data-play="4">শুনুন</button></div>
+<table class="stack"><thead><tr><th>পথ</th><th>লুপ কে দেয়</th><th>টুল কে দেয়</th><th>কখন নেবেন</th></tr></thead><tbody>
+<tr><td data-l="পথ"><b>নিজের লুপ</b> (এই পাঠ)</td><td data-l="লুপ">আপনি</td><td data-l="টুল">আপনি</td><td data-l="কখন">শিখতে, বা প্রতিটা ধাপ নিজের হাতে রাখতে</td></tr>
+<tr><td data-l="পথ"><b>Tool Runner</b> (beta)</td><td data-l="লুপ">Anthropic SDK</td><td data-l="টুল">আপনি</td><td data-l="কখন">নিজের টুল আছে, লুপ লিখতে চান না</td></tr>
+<tr><td data-l="পথ"><b>Claude Agent SDK</b></td><td data-l="লুপ">তৈরি</td><td data-l="টুল">তৈরি, সাথে আপনারও</td><td data-l="কখন">নিজের কম্পিউটারে ফাইল আর কোডের কাজ</td></tr>
+<tr><td data-l="পথ"><b>Managed Agents</b> (beta)</td><td data-l="লুপ">Anthropic চালায়</td><td data-l="টুল">তৈরি, সাথে আপনারও</td><td data-l="কখন">সার্ভার নিজে সামলাতে না চাইলে</td></tr></tbody></table>
+<p>Claude Code নিজেও একটা হারনেস: ফাইল পড়া, কমান্ড চালানো আর অনুমতি চাওয়া তারই কাজ।</p></div></section>
+
+<section class="band sun"><div class="in"><h2>বুঝেছেন কিনা দেখুন</h2><div class="quiz" id="quiz"></div></div></section>
+
+<div id="bar"><button id="pp">চালান</button><div id="cap">বাংলা অডিও: চাপ দিয়ে শুনুন</div><button id="sp" aria-label="অডিওর গতি">১x</button></div>
+<audio id="au" preload="none"></audio>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const caps=[[[0.1, "হারনেস কী, একটা সিএনজি দিয়ে বুঝি"], [3.27, "একটা ইঞ্জিন মাটিতে রেখে দিলে সে শুধু শব্দ করে, কোথাও যায় না"], [8.03, "তাকে চালাতে লাগে চাকা, হ্যান্ডেল, ব্রেক আর মিটার"], [11.79, "এআই মডেল হলো সেই ইঞ্জিন"], [14.47, "সে ভাবতে পারে, লিখতে পারে"], [17.06, "কিন্তু একা একা আপনার ফাইল খুলতে পারে না"], [20.3, "ইঞ্জিনের চারপাশের পুরো গাড়িটাই হলো হারনেস"], [24.13, "এটা একটা সাধারণ প্রোগ্রাম, যা মডেলকে কাজে লাগায়"]], [[0.1, "এবার অংশগুলো চিনি"], [2.26, "মডেল হলো ইঞ্জিন, সে ভাবে"], [4.97, "নির্দেশ হলো হ্যান্ডেল, কোন দিকে যাবে সেটা ঠিক করে"], [8.76, "টুল হলো চাকা, এর মাধ্যমেই আসল কাজ হয়"], [12.31, "লুপ হলো চেইন, বারবার ঘুরে কাজ এগিয়ে নেয়"], [15.88, "অনুমতি হলো ব্রেক, ঝুঁকির কাজ আপনাকে না জিজ্ঞেস করে করে না"], [20.46, "স্মৃতি হলো ছাদের বাক্স, আগের সব কথা সেখানে জমা থাকে"], [24.98, "আর সীমা হলো মিটার, যাতে গাড়ি অনন্তকাল না চলে"]], [[0.1, "এবার দেখি ভেতরে কী ঘটে"], [2.62, "আপনি একটা কাজ দিলেন"], [4.85, "হারনেস সেটা মডেলকে পাঠাল"], [7.51, "মডেল বলল, এই ফাইলটা পড়তে হবে"], [10.62, "খেয়াল করুন, মডেল নিজে ফাইল পড়ে না, শুধু অনুরোধ করে"], [14.83, "হারনেস ফাইলটা পড়ে, লেখাটা মডেলকে ফেরত দেয়"], [18.64, "মডেল আবার ভাবে, আবার কিছু চায়"], [21.62, "এভাবেই লুপ ঘোরে"], [23.66, "মডেলের যখন আর কোনো টুল লাগে না, তখন সে শেষ উত্তর দেয়, আর লুপ থামে"]], [[0.1, "এবার নিজের হারনেস বানাই, পাঁচ ধাপে"], [3.23, "প্রথম ধাপ, টুল লিখুন"], [5.66, "এগুলো সাধারণ পাইথন ফাংশন"], [8.47, "দ্বিতীয় ধাপ, মডেলকে জানান কী কী টুল আছে, কোনটা কী করে"], [12.95, "তৃতীয় ধাপ, ব্রেক বসান"], [15.49, "ফাইল লেখার আগে আপনাকে জিজ্ঞেস করবে"], [18.63, "চতুর্থ ধাপ, মডেলকে ডাকার কোড"], [21.71, "পঞ্চম ধাপ, লুপ"], [23.77, "মডেল টুল চাইলে চালান, ফল ফেরত দিন, আবার ডাকুন"], [27.95, "এই লুপটাই হারনেসের হৃদয়"], [30.48, "প্রথমে ডেমো মোডে চালান, তাতে কোনো টাকা বা চাবি লাগে না"]], [[0.1, "সবসময় কি নিজে সব লিখতে হবে?"], [2.92, "না"], [4.23, "শেখার জন্য একবার নিজে লিখুন"], [7.01, "তারপর আসল কাজে তৈরি হারনেস ব্যবহার করতে পারেন"], [10.93, "ক্লড কোড নিজেই একটা হারনেস"], [13.67, "মনে রাখুন এক লাইনে"], [15.92, "মডেল ভাবে, আর হারনেস করে"]]];
+const au=$('#au'),cap=$('#cap'),pp=$('#pp');let cur=-1,all=false;
+const play=(i,a)=>{all=a;if(cur!==i){cur=i;au.src='audio/'+(i+1)+'.mp3';au.playbackRate=au.defaultPlaybackRate}else au.currentTime=0;au.play().catch(()=>{cap.textContent='অডিও চালু হয়নি। আবার চাপ দিন।'})};
+$$('[data-play]').forEach(b=>b.onclick=()=>play(+b.dataset.play,false));
+$('#all').onclick=()=>play(0,true);
+pp.onclick=()=>cur<0?play(0,true):au.paused?au.play().catch(()=>{}):au.pause();
+au.onplay=()=>{pp.textContent='থামান';$('#cng').classList.add('go')};
+au.onpause=()=>{pp.textContent='চালান';$('#cng').classList.remove('go')};
+au.ontimeupdate=()=>{const c=caps[cur]?.filter(c=>c[0]<=au.currentTime+.05).pop();if(c&&cap.textContent!==c[1])cap.textContent=c[1]};
+au.onended=()=>{if(all&&cur<caps.length-1){play(cur+1,true);$('[data-play="'+cur+'"]').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}};
+$('#sp').onclick=e=>{const r=au.defaultPlaybackRate===1?.8:au.defaultPlaybackRate===.8?1.25:1;au.defaultPlaybackRate=au.playbackRate=r;e.target.textContent={1:'১x',.8:'০.৮x',1.25:'১.২৫x'}[r]};
+
+$$('.part').forEach(g=>{const row=$('#parts [data-p='+g.dataset.p+']');g.setAttribute('role','button');g.setAttribute('tabindex',0);g.setAttribute('aria-label',row.querySelector('dt').textContent);
+const f=()=>{$$('.on').forEach(e=>e.classList.remove('on'));g.classList.add('on');row.classList.add('on');row.scrollIntoView({block:'nearest',behavior:'smooth'})};
+g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+
+// from, to, title, message, why, memory line
+const base=[
+[0,1,'আপনি কাজ দিলেন','notes.txt পড়ে summary.txt বানাও','হারনেস কাজটা স্মৃতিতে লিখে রাখে।','আপনি: notes.txt পড়ে summary.txt বানাও'],
+[1,2,'হারনেস মডেলকে ডাকল','এই হলো কাজ, আর এই হলো টুলের তালিকা','মডেল এবার জানে সে কী কী চাইতে পারে।'],
+[2,1,'মডেল একটা টুল চাইল','read_file চালাও, path = notes.txt','মডেল নিজে ফাইল পড়ে না। সে শুধু অনুরোধ করে।','মডেল: read_file চাই (notes.txt)'],
+[1,3,'হারনেস টুল চালাল','read_file("notes.txt")','পড়া নিরাপদ, তাই জিজ্ঞেস না করেই চলে।'],
+[3,1,'ফল ফিরে এল','মিটিং শুক্রবার বিকেল ৫টায়। রিমা চা আনবে।','ফলটা স্মৃতিতে যোগ হলো।','টুলের ফল: মিটিং শুক্রবার বিকেল ৫টায়। রিমা চা আনবে।'],
+[1,2,'লুপ ঘুরল, আবার মডেলকে ডাকা','শুরু থেকে এ পর্যন্ত সব কথা','মডেলের নিজের স্মৃতি নেই, তাই পুরোটা আবার যায়।'],
+[2,1,'মডেল এবার লিখতে চাইল','write_file চালাও, path = summary.txt','লেখা ঝুঁকির কাজ: আগের লেখা মুছে যেতে পারে।','মডেল: write_file চাই (summary.txt)'],
+[1,0,'ব্রেক! হারনেস আপনাকে জিজ্ঞেস করছে','summary.txt লিখতে দেবেন?','আপনি যা বলবেন, গল্প সেদিকেই যাবে।']];
+const end={y:[[3,1,'ফাইল লেখা হলো','summary.txt লেখা হয়েছে','অনুমতি পেয়ে হারনেস টুল চালিয়েছে।','টুলের ফল: summary.txt লেখা হয়েছে'],
+[1,2,'তৃতীয়বার মডেলকে ডাকা','নতুন ফলসহ সব কথা','মডেল দেখে কাজ শেষ হয়েছে কিনা।'],
+[2,0,'মডেল আর টুল চাইল না, লুপ থামল','সারাংশ summary.txt-এ রেখেছি।','টুলের অনুরোধ নেই মানে এটাই শেষ উত্তর।','মডেল: সারাংশ summary.txt-এ রেখেছি।']],
+n:[[0,1,'আপনি না বললেন','ভুল: ব্যবহারকারী অনুমতি দেননি','টুল চলেনি। হারনেস কারণটা মডেলকে জানাবে।','টুলের ফল: ভুল, অনুমতি নেই'],
+[1,2,'তৃতীয়বার মডেলকে ডাকা','অনুমতি না পাওয়ার খবরসহ সব কথা','প্রোগ্রাম ভেঙে পড়েনি, মডেল মানিয়ে নিতে পারে।'],
+[2,0,'মডেল আর টুল চাইল না, লুপ থামল','অনুমতি পাইনি, তাই ফাইল লিখিনি।','টুলের অনুরোধ নেই মানে এটাই শেষ উত্তর।','মডেল: অনুমতি পাইনি, তাই ফাইল লিখিনি।']]};
+let n=2,ans='';
+const btn=(t,f,m,d)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.disabled=!!d;if(m)b.className='main';return b};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const draw=()=>{const st=[...base,...(end[ans]||[])],s=st[n];
+$$('#nodes b').forEach((b,i)=>b.className=i===s[0]?'from':i===s[1]?'to':'');
+$('#say').replaceChildren(el('h3',s[2]),el('q',s[3]),el('p',s[4]));
+$('#mem').replaceChildren(...st.slice(0,n+1).filter(x=>x[5]).map(x=>el('li',x[5])));
+const c=$('#ctl'),back=btn('আগের ধাপ',()=>{n--;if(n<8)ans='';draw()},0,n===0);
+if(n===7)c.replaceChildren(btn('হ্যাঁ, লিখুক',()=>{ans='y';n++;draw()},1),btn('না',()=>{ans='n';n++;draw()}),back);
+else if(n===10)c.replaceChildren(btn('শুরু থেকে',()=>{n=0;ans='';draw()},1),back);
+else c.replaceChildren(btn('পরের ধাপ',()=>{n++;draw()},1),back)};
+draw();
+
+$('#copy').onclick=async e=>{let t='কপি হয়েছে';try{await navigator.clipboard.writeText($('#full').textContent)}catch{t='কপি হয়নি, নিচে থেকে হাতে কপি করুন';$('#full').parentElement.open=true}e.target.textContent=t;setTimeout(()=>e.target.textContent='পুরো কোড কপি করুন',2500)};
+
+const qs=[['মডেল যখন read_file চায়, ফাইলটা আসলে কে পড়ে?',['মডেল নিজে','হারনেস','আপনি'],1,'মডেল শুধু অনুরোধ করে, হারনেস কাজটা করে।'],
+['লুপ কখন থামে?',['প্রতিটা টুলের পরে','মডেল আর টুল না চাইলে, বা সীমা শেষ হলে','কখনো না'],1,'টুলের অনুরোধ না থাকলে সেটাই শেষ উত্তর। সীমা হলো বাড়তি নিরাপত্তা।'],
+['টুলে ভুল হলে ভালো হারনেস কী করে?',['প্রোগ্রাম বন্ধ করে দেয়','ভুলটা লুকিয়ে ফেলে','ভুলটা মডেলকে জানায়'],2,'জানলে মডেল অন্যভাবে চেষ্টা করতে পারে।']];
+$('#quiz').append(...qs.map(([q,o,a,why])=>{const d=el('div',''),r=el('p',''),g=el('div','');g.className='btns';r.setAttribute('aria-live','polite');
+g.append(...o.map((t,i)=>{const b=btn(t,()=>{b.classList.add(i===a?'ok':'no');r.textContent=i===a?'ঠিক! '+why:'আবার ভাবুন।'});return b}));d.append(el('h3',q),g,r);return d}));
+}</script></body></html>
